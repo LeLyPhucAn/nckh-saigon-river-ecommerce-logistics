@@ -1,6 +1,6 @@
-﻿Variable,B (Unstandardized),Std. Error,Beta (Standardized),t-Statistic,Sig. (p-value),VIF
-(Hệ số chặn),-19.558,18.1547,-,-1.077,0.2925,-
-Mật độ dân số (X1),0.5619,0.0979,0.4191,5.739,0.0,1.57
-Cự ly ra bến (X2),-6.0622,1.7414,-0.3068,-3.481,0.002,2.29
-Giá thuê mặt bằng (X3),17.4579,12.9286,0.1433,1.35,0.19,3.32
-Mức độ ùn tắc đường bộ (X4),13.8095,4.3522,0.377,3.173,0.0042,4.17
+﻿Variable,Unit,B (Unstandardized),Std. Error,Beta (Standardized),t-Statistic,Sig. (p-value),VIF
+(Hệ số chặn),điểm (0–100),-19.558,18.1547,-,-1.077,0.2925,-
+Mật độ dân số (X1),nghìn người/km²,0.5619,0.0979,0.4191,5.739,0.0,1.57
+Cự ly ra bến (X2),km,-6.0622,1.7414,-0.3068,-3.481,0.002,2.29
+Giá thuê mặt bằng (X3),triệu VNĐ/m²/tháng,17.4579,12.9286,0.1433,1.35,0.19,3.32
+Mức độ ùn tắc đường bộ (X4),điểm (1–5),13.8095,4.3522,0.377,3.173,0.0042,4.17

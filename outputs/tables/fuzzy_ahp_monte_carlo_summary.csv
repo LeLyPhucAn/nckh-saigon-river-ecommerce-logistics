@@ -1,0 +1,2 @@
+﻿iterations,valid_cr_pct,NAV_mean,NAV_std,NAV_ci95,ECO_mean,ECO_std,ECO_ci95,FIN_mean,FIN_std,FIN_ci95,ENV_mean,ENV_std,ENV_ci95,SOC_BEH_mean,SOC_BEH_std,SOC_BEH_ci95
+2000.0,100.0,0.1989,0.0158,0.0309,0.3168,0.0144,0.0283,0.2989,0.0143,0.028,0.0763,0.0051,0.0101,0.1092,0.0081,0.016

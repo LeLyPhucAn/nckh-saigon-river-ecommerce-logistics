@@ -43,15 +43,21 @@ def run_full_pipeline_workflow() -> Dict[str, Path]:
     artifacts["gis_segments"] = segs_path
     artifacts["gis_map"] = map_path
 
-    # Giai đoạn 2: Tính toán trọng số toàn cục Triangular Fuzzy AHP
-    print("[2/7] Tính toán trọng số toàn cục Triangular Fuzzy AHP (TFN Buckley & Chang)...")
+    # Giai đoạn 2: Tính toán & chứng minh trọng số toàn cục Triangular Fuzzy AHP
+    print("[2/7] Tính toán & chứng minh trọng số Fuzzy AHP (Buckley + Gogus-Boucher + Beta-PERT)...")
     ahp_model = FuzzyAHPModel()
     ahp_res = ahp_model.fit()
     weights_csv = TABLES_DIR / "fuzzy_ahp_weights.csv"
     ahp_res.global_weights_df.to_csv(weights_csv, index=False, encoding="utf-8-sig")
+    proof_csv = TABLES_DIR / "fuzzy_ahp_consistency_tests.csv"
+    ahp_res.consistency_proof_df.to_csv(proof_csv, index=False, encoding="utf-8-sig")
+    mc_csv = TABLES_DIR / "fuzzy_ahp_monte_carlo_summary.csv"
+    pd.DataFrame([ahp_res.monte_carlo_summary]).to_csv(mc_csv, index=False, encoding="utf-8-sig")
     weights_chart = CHARTS_DIR / "fuzzy_ahp_weights.png"
     plot_fuzzy_ahp_weights(ahp_res.global_weights_df, weights_chart)
     artifacts["weights_csv"] = weights_csv
+    artifacts["ahp_proof_csv"] = proof_csv
+    artifacts["ahp_mc_csv"] = mc_csv
     artifacts["weights_chart"] = weights_chart
 
     # Giai đoạn 3: Chấm điểm tiềm năng 3 tiểu đoạn sông (Min-Max WLC)
@@ -66,17 +72,20 @@ def run_full_pipeline_workflow() -> Dict[str, Path]:
     artifacts["segment_chart"] = seg_chart
 
     # Giai đoạn 4: Tuyển chọn vị trí trạm Micro-Hub bằng TOPSIS (Liên kết GIS và AHP)
-    print("[4/7] Xếp hạng đa tiêu chí TOPSIS cho 8 trạm Micro-Hubs (nhận trực tiếp phụ tải GIS và trọng số AHP)...")
+    print("[4/7] Xếp hạng đa tiêu chí TOPSIS cho 8 trạm Micro-Hubs (kèm bảng trọng số & đơn vị đo)...")
     df_gis_hubs = pd.read_csv(hubs_path)
     topsis_model = TOPSISModel(candidate_hubs_df=df_gis_hubs)
     topsis_res = topsis_model.fit(ahp_global_weights_df=ahp_res.global_weights_df)
     topsis_csv = TABLES_DIR / "topsis_hub_rankings.csv"
     topsis_res.rankings_df.to_csv(topsis_csv, index=False, encoding="utf-8-sig")
+    topsis_w_csv = TABLES_DIR / "topsis_criteria_weights.csv"
+    topsis_res.weights_table_df.to_csv(topsis_w_csv, index=False, encoding="utf-8-sig")
     topsis_chart = CHARTS_DIR / "topsis_rankings.png"
     plot_topsis_rankings(topsis_res.rankings_df, topsis_chart)
     radar_chart = CHARTS_DIR / "micro_hub_radar_chart.png"
     plot_radar_chart(radar_chart)
     artifacts["topsis_csv"] = topsis_csv
+    artifacts["topsis_weights_csv"] = topsis_w_csv
     artifacts["topsis_chart"] = topsis_chart
     artifacts["radar_chart"] = radar_chart
 

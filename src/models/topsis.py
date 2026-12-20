@@ -12,6 +12,8 @@ import pandas as pd
 
 from src.config import PROCESSED_DATA_DIR
 from src.data_loaders.hub_loader import load_candidate_hubs
+from src.units import TOPSIS_CRITERIA_UNITS
+from src.validation import validate_weights_sum_to_one
 
 
 @dataclass
@@ -22,6 +24,7 @@ class TOPSISResult:
     ideal_positive: np.ndarray
     ideal_negative: np.ndarray
     closeness_coefficients: Dict[str, float]
+    weights_table_df: pd.DataFrame
 
 
 class TOPSISModel:
@@ -142,9 +145,36 @@ class TOPSISModel:
         if custom_weights:
             weights_dict.update(custom_weights)
 
-        # Chuẩn hóa tổng trọng số = 1.0
+        # Chuẩn hóa tổng trọng số = 1.0 và kiểm định ràng buộc
         w_sum = sum(weights_dict[c] for c in self.criteria_cols)
-        w_vec = np.array([weights_dict[c] / w_sum for c in self.criteria_cols])
+        norm_weights = {c: weights_dict[c] / w_sum for c in self.criteria_cols}
+        validate_weights_sum_to_one(norm_weights, "Trọng số TOPSIS")
+        w_vec = np.array([norm_weights[c] for c in self.criteria_cols])
+
+        # Bảng truy xuất nguồn gốc trọng số & đơn vị đo
+        ahp_source = {
+            "bridge_clearance_m": "NAV1 (55%)",
+            "river_depth_m": "NAV1 (45%)",
+            "ris_readiness_score": "NAV3",
+            "condos_1500m": "ECO1 (chỉ số chung cư)",
+            "pop_catchment": "ECO1 (dân số vùng đệm)",
+            "malls_1500m": "ECO3 (TTTM/văn phòng)",
+            "road_density_1500m": "ECO3 (mạng lưới đường)",
+            "dist_to_cbd_km": "ECO2",
+            "est_land_rent_vnd_m2": "FIN1",
+            "erosion_safety": "ENV3 (đổi chiều an toàn)",
+        }
+        weights_table_df = pd.DataFrame([
+            {
+                "criterion": c,
+                "unit": TOPSIS_CRITERIA_UNITS[c],
+                "direction": self.directions[c],
+                "ahp_source": ahp_source[c],
+                "weight": round(norm_weights[c], 4),
+                "weight_pct": round(norm_weights[c] * 100.0, 2),
+            }
+            for c in self.criteria_cols
+        ])
 
         # 1. Chuẩn hóa vector
         raw_mat = df[self.criteria_cols].values.astype(float)
@@ -202,4 +232,5 @@ class TOPSISModel:
             ideal_positive=a_plus,
             ideal_negative=a_minus,
             closeness_coefficients=cc_dict,
+            weights_table_df=weights_table_df,
         )

@@ -44,7 +44,7 @@ class SegmentEvaluator:
             "SEG3": [10.0, 2.4, 5.0, 6.0, 14.2, 29.4, 600000, 590000, 3500, 190.0, 4.8, 1.5, 4.5, 4.3, 3.2],
         }
         df_raw = pd.DataFrame(raw_matrix_dict)
-        weight_cols = ["indicator_code", "direction", "global_weight"]
+        weight_cols = ["indicator_code", "unit", "direction", "global_weight"]
         df_merged = pd.merge(df_raw, df_weights[weight_cols], on="indicator_code")
 
         segments: List[str] = ["SEG1", "SEG2", "SEG3"]

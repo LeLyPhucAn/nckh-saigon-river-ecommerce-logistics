@@ -1,0 +1,11 @@
+﻿criterion,unit,direction,ahp_source,weight,weight_pct
+bridge_clearance_m,m,+,NAV1 (55%),0.0652,6.52
+river_depth_m,m,+,NAV1 (45%),0.0533,5.33
+ris_readiness_score,điểm (1–5),+,NAV3,0.0844,8.44
+condos_1500m,"chung cư/1,5 km",+,ECO1 (chỉ số chung cư),0.1573,15.73
+malls_1500m,"TTTM/1,5 km",+,ECO3 (TTTM/văn phòng),0.0679,6.79
+road_density_1500m,km/km²,+,ECO3 (mạng lưới đường),0.0802,8.02
+pop_catchment,"người/1,5 km",+,ECO1 (dân số vùng đệm),0.1388,13.88
+dist_to_cbd_km,km,-,ECO2,0.0988,9.88
+est_land_rent_vnd_m2,VNĐ/m²/tháng,-,FIN1,0.1927,19.27
+erosion_safety,điểm an toàn (1–5),+,ENV3 (đổi chiều an toàn),0.0614,6.14

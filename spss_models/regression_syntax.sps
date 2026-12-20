@@ -1,6 +1,6 @@
-* Cu phap SPSS hoi quy kinh te luong 28 phuong ven song Sai Gon (Cap nhat chuan kiem dinh).
+* Cu phap SPSS hoi quy kinh te luong 28 phuong ven song Sai Gon.
 GET DATA /TYPE=TXT
-  /FILE="D:/nckh-saigon-river-ecommerce-logistics/spss_models/spss_ward_data.csv"
+  /FILE="D:/NCKH/De tai dong song/Mo hinh nckh song/spss_models/spss_ward_data.csv"
   /ENCODING='UTF8'
   /DELIMITERS=","
   /QUALIFIER='"'
